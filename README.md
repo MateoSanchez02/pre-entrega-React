@@ -1,16 +1,1 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Entrego lo que pude realizar del proyecto final. Semana pasada rendi final de algebra en la facultad y no llegue para nada bien con los tiempos para el proyecto. La base está, pero faltan detalles por pulir y funciones (por ejemplo, tener un panel de admin, la creacion de productos nuevos, etc). Tampoco quedó diseñado como mas me hubiese gustado, de haberme sobrado tiempo habria hecho un trabajo en lo visual mucho mas detallado y completo con el UX/UI de la pagina
