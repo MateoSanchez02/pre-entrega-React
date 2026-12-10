@@ -1,61 +1,44 @@
-import './Footer.css';
 
-export default function Footer() {
-  const team = [
-    {
-      name: 'Mateo Sanchez',
-      role: 'Fundador & CEO',
-      image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
-    },
-    {
-      name: 'Rocio Peralta',
-      role: 'Encargada de marketing y atencion al cliente',
-      image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
-    },
-    {
-      name: 'Brian Medina',
-      role: 'Logistica',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-    },
-  ];
+import { Container, Row, Col, Nav } from "react-bootstrap";
+import { Link } from "react-router-dom";
+
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        
+    <footer className="bg-dark text-light py-4 mt-auto border-top border-secondary">
+      <Container>
+        <Row className="gy-3 align-items-center">
+          <Col md={4} className="text-center text-md-start">
+            <h5 className="fw-bold mb-1">Santa Pilcha</h5>
+            <p className="text-secondary small mb-0">
+              Indumentaria y estilo para todos los días.
+            </p>
+          </Col>
 
-        <div className="footer-section">
-          <h3 className="footer-title" style={{color:"white"}}>Nuestro Equipo</h3>
-          <div className="team-cards">
-            {team.map((member, index) => (
-              <div key={index} className="team-card">
-                <img src={member.image} alt={member.name} className="team-img" />
-                <div className="team-info">
-                  <h4>{member.name}</h4>
-                  <p>{member.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+          <Col md={4} className="text-center">
+            <Nav className="justify-content-center gap-3">
+              <Nav.Link as={Link} to="/" className="text-light p-0 small">
+                Inicio
+              </Nav.Link>
+              <Nav.Link as={Link} to="/products" className="text-light p-0 small">
+                Catálogo
+              </Nav.Link>
+              <Nav.Link as={Link} to="/cart" className="text-light p-0 small">
+                Carrito
+              </Nav.Link>
+            </Nav>
+          </Col>
 
-        <div className="footer-section footer-contact">
-          <h3 className="footer-title" style={{color:"white"}}>Contacto</h3>
-          <p>📍 Av. Corrientes 1234, CABA</p>
-          <p>📞 +54 11 4567-8900</p>
-          <p>✉️ contacto@santapilcha.com</p>
-          <div className="social-links">
-            <a href="#instagram" aria-label="Instagram" style={{color:"whitesmoke"}}>Instagram</a>
-            <a href="#facebook" aria-label="Facebook" style={{color:"whitesmoke"}}>Facebook</a>
-            <a href="#whatsapp" aria-label="WhatsApp" style={{color:"whitesmoke"}}>WhatsApp</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div className="footer-bottom">
-        <p> 2026 Santa Pilcha. Todos los derechos reservados.</p>
-      </div>
+          <Col md={4} className="text-center text-md-end">
+            <span className="text-secondary small">
+              © {currentYear} Santa Pilcha. Todos los derechos reservados.
+            </span>
+          </Col>
+        </Row>
+      </Container>
     </footer>
   );
-}
+};
+
+export default Footer;

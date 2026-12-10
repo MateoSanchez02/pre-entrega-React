@@ -1,7 +1,7 @@
 import { createContext, useState, useContext } from 'react';
 const CartContext = createContext();
 
-// Hook personalizado para consumir el contexto fácilmente
+// Hook para usar el contexto
 export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {
@@ -19,14 +19,14 @@ export const CartProvider = ({ children }) => {
       const existingProduct = prevCart.find((item) => item.id === product.id);
 
       if (existingProduct) {
-        // Si ya existe, incrementamos la cantidad
+        // Si ya existe, se incrementa la cantidad
         return prevCart.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       } else {
-        // Si es nuevo, lo agregamos con su cantidad
+        // Si es nuevo, se agrega con su cantidad
         return [...prevCart, { ...product, quantity }];
       }
     });

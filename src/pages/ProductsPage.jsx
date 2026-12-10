@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
-import Item from '../components/Item';
-import '../styles/products.css';
+
+import { useState, useEffect } from "react";
+import { Container, Row, Col, Spinner, Alert } from "react-bootstrap";
+import Item from "../components/Item";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
@@ -8,10 +9,10 @@ export default function ProductsPage() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/products.json')
+    fetch("/products.json")
       .then((res) => {
         if (!res.ok) {
-          throw new Error('Error al cargar el catálogo de productos');
+          throw new Error("Error al cargar el catálogo de productos");
         }
         return res.json();
       })
@@ -28,28 +29,43 @@ export default function ProductsPage() {
 
   if (loading) {
     return (
-      <div className="catalog-container" style={{ textAlign: 'center', padding: '50px 0' }}>
-        <h2>Cargando productos... ⏳</h2>
-      </div>
+      <Container className="py-5 text-center">
+        <Spinner animation="border" role="status" variant="dark" />
+        <p className="mt-3 text-muted mb-0">Cargando productos...</p>
+      </Container>
     );
   }
 
   if (error) {
     return (
-      <div className="catalog-container" style={{ textAlign: 'center', padding: '50px 0', color: '#ef4444' }}>
-        <h2>{error}</h2>
-      </div>
+      <Container className="py-4">
+        <Alert variant="danger" className="text-center">
+          {error}
+        </Alert>
+      </Container>
     );
   }
 
   return (
-    <div className="catalog-container">
-      <h1 className="catalog-title">Catálogo de Productos</h1>
-      <div className="products-grid">
-        {products.map((product) => (
-          <Item key={product.id} product={product} />
-        ))}
+    <Container className="py-2">
+      <div className="mb-4">
+        <h1 className="h2 fw-bold mb-1">Catálogo de Productos</h1>
+        <p className="text-muted mb-0">
+          Explorá todas las prendas disponibles en Santa Pilcha.
+        </p>
       </div>
-    </div>
+
+      {products.length === 0 ? (
+        <Alert variant="info">No hay productos disponibles por el momento.</Alert>
+      ) : (
+        <Row xs={1} sm={2} md={3} lg={4} className="g-4">
+          {products.map((product) => (
+            <Col key={product.id}>
+              <Item product={product} />
+            </Col>
+          ))}
+        </Row>
+      )}
+    </Container>
   );
 }
